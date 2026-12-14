@@ -42,6 +42,13 @@ set dotenv-load
 
 [arg('alias', long, help='minio client host alias')]
 [arg('prefix', long, help='object storage target path')]
+[doc('upload public scripts to the MinIO public directory')]
+[group('upload')]
+@upload-public alias=env('MC_ALIAS') prefix=env('MC_PREFIX'):
+    bash scripts/local/upload-public.sh '{{ alias }}' '{{ prefix }}'
+
+[arg('alias', long, help='minio client host alias')]
+[arg('prefix', long, help='object storage target path')]
 [doc('upload vendor files to the MinIO vendor directory')]
 [group('upload')]
 @upload-vendor alias=env('MC_ALIAS') prefix=env('MC_PREFIX'):

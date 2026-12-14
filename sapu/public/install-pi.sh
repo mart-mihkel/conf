@@ -17,11 +17,6 @@ if [[ ! -f "$ARCHIVE" ]]; then
     exit 1
 fi
 
-if [[ -d "$LINK" && ! -L "$LINK" ]]; then
-    error "binary path is a directory: $LINK"
-    exit 1
-fi
-
 mkdir -p "$INSTALL" "$BIN" "$CONF"
 WORKDIR="$(mktemp -d "${INSTALL}/.pi-install.XXXXXXXX")"
 trap 'rm -rf "${WORKDIR}"' EXIT
@@ -56,9 +51,8 @@ You are running in SAPU (sensitiivsete andmete privaatne uurimiskeskkond). The p
 - Without exception, all user activities are logged and can be audited.
 EOF
 
-rm -rf "$DEST"
+rm -rf -- "$DEST" "$LINK"
 mv "${WORKDIR}/pi" "$DEST"
-rm -f "$LINK"
 ln -s "${DEST}/pi" "$LINK"
 log "installed Pi to $DEST and linked $LINK"
 

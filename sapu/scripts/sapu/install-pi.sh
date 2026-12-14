@@ -34,6 +34,12 @@ log "unpacking Pi..."
 mkdir "${WORKDIR}/pi"
 tar -xzf "$ARCHIVE" --strip-components=1 -C "${WORKDIR}/pi"
 
+if [[ ! -f "${WORKDIR}/pi/pi" || ! -x "${WORKDIR}/pi/pi" ]]; then
+    error "archive does not contain an executable pi/pi"
+    exit 1
+fi
+
+rm -rf -- "$DESTINATION" "$LINK"
 mv "${WORKDIR}/pi" "$DESTINATION"
 ln -s "${DESTINATION}/pi" "$LINK"
 install -m 600 "${CONFIG_SOURCE}/auth.json" "${CONFIG_DESTINATION}/auth.json"
