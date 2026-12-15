@@ -88,6 +88,7 @@ fetch() {
 fetch astral-sh/uv 'uv-x86_64-unknown-linux-musl.tar.gz' 'uv uvx'
 fetch sharkdp/bat 'bat-{tag}-x86_64-unknown-linux-musl.tar.gz' 'bat'
 fetch sharkdp/fd 'fd-{tag}-x86_64-unknown-linux-musl.tar.gz' 'fd'
+fetch junegunn/fzf 'fzf-{version}-linux_amd64.tar.gz' 'fzf'
 fetch eza-community/eza 'eza_x86_64-unknown-linux-musl.tar.gz' 'eza'
 fetch casey/just 'just-{version}-x86_64-unknown-linux-musl.tar.gz' 'just'
 fetch direnv/direnv 'direnv.linux-amd64' 'direnv'
