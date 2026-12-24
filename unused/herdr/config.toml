@@ -1,14 +1,14 @@
 onboarding = false
 
 [theme.custom]
-panel_bg = "#ffffff"
-sidebar_bg = "#ffffff"
+panel_bg = "reset"
+sidebar_bg = "reset"
 selection_bg = "#d0d0d0"
 active_row_bg = "#d0d0d0"
 
-surface0 = "#ffffff"
+surface0 = "reset"
 surface1 = "#d0d0d0"
-surface_dim = "#f5f5f5"
+surface_dim = "reset"
 
 overlay0 = "#8e908c"
 overlay1 = "#000000"
@@ -16,7 +16,7 @@ overlay1 = "#000000"
 text = "#4d4d4c"
 subtext0 = "#8e908c"
 
-accent = "#6a9fb5"
+accent = "reset"
 
 green = "#90a959"
 yellow = "#f4bf75"
@@ -26,15 +26,50 @@ teal = "#75b5aa"
 mauve = "#aa759f"
 peach = "#f5871f"
 
+[terminal]
+kitty_graphics = true
+
 [ui]
 confirm_close = false
 pane_scrollbars = false
+pane_borders = "auto"
+pane_outer_borders = false
+pane_gaps = false
+mouse_capture = true
 prompt_new_tab_name = false
+status_indicators = "symbols"
+
+hide_tab_bar_when_single_tab = false
+tab_bar_position = "top"
+tab_bar_right = []
+tab_bar_right_separator = ""
+
 sidebar_start_collapsed = true
 sidebar_collapsed_mode = "hidden"
 
+[keys]
+navigate_workspace_up = "up"
+navigate_workspace_down = "down"
+navigate_pane_left = "h"
+navigate_pane_down = "j"
+navigate_pane_up = "k"
+navigate_pane_right = "l"
+
+new_tab = "prefix+c"
+next_tab = "prefix+n"
+previous_tab = "prefix+p"
+close_tab = "prefix+&"
+switch_tab = "prefix+1..9"
+
+split_vertical = "prefix+%"
+split_horizontal = 'prefix+"'
+close_pane = "prefix+x"
+last_pane = ["prefix+l", "prefix+;", "prefix+L"]
+focus_pane_left = "prefix+left"
+focus_pane_down = "prefix+down"
+focus_pane_up = "prefix+up"
+focus_pane_right = "prefix+right"
+copy_mode = "prefix+["
+
 [ui.sound]
 enabled = false
-
-[experimental]
-kitty_graphics = true
