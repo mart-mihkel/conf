@@ -7,8 +7,6 @@ end
 
 -- options
 do
-	vim.g.netrw_preview = 1
-	vim.g.netrw_banner = 0
 	vim.g.mapleader = " "
 
 	vim.o.clipboard = "unnamedplus"
@@ -61,7 +59,7 @@ do
 	vim.api.nvim_create_autocmd("TextYankPost", {
 		group = vim.api.nvim_create_augroup("yank-highlight", { clear = true }),
 		callback = function()
-			vim.hl.on_yank()
+			vim.hl.hl_op()
 		end,
 	})
 
@@ -76,17 +74,13 @@ do
 
 			if name == "LuaSnip" then
 				vim.system({ "make", "install_jsregexp" }, { cwd = e.data.path }):wait()
-			end
-
-			if name == "nvim-treesitter" then
+			elseif name == "nvim-treesitter" then
 				if not e.data.active then
 					vim.cmd.packadd("nvim-treesitter")
 				end
 
 				vim.cmd("TSUpdate")
-			end
-
-			if name == "molten-nvim" then
+			elseif name == "molten-nvim" then
 				vim.cmd("UpdateRemotePlugins")
 			end
 		end,
@@ -194,13 +188,8 @@ do
 	vim.keymap.set("n", "<leader>fs", picker.git_status)
 
 	-- lsp
-	vim.keymap.del("n", "grt")
-	vim.keymap.del("n", "gri")
-	vim.keymap.del("n", "grr")
-	vim.keymap.del("n", "grx")
+	vim.keymap.del("n", { "grt", "gri", "grr", "grx", "gra", "grn" })
 	vim.keymap.del("x", "gra")
-	vim.keymap.del("n", "gra")
-	vim.keymap.del("n", "grn")
 
 	vim.keymap.set("n", "gn", vim.lsp.buf.rename)
 	vim.keymap.set("n", "ga", vim.lsp.buf.code_action)
@@ -347,13 +336,8 @@ do
 	vim.api.nvim_create_autocmd("FileType", {
 		callback = function(e)
 			local lang = vim.treesitter.language.get_lang(e.match)
-			if not lang then
-				return
-			end
-
-			if vim.treesitter.language.add(lang) then
+			if lang and vim.treesitter.language.add(lang) then
 				vim.treesitter.start(e.buf, lang)
-				return
 			end
 		end,
 	})
