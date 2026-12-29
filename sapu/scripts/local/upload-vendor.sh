@@ -12,7 +12,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 WORKDIR="$(mktemp -d)"
 
 trap 'rm -rf "${WORKDIR}"' EXIT
-FILES=(pi-linux-x64.tar.gz llama.cpp.tar.gz ble.tar.gz)
+FILES=(pi-linux-x64.tar.gz llama.cpp.tar.gz ble.tar.gz codium-extensions.tar.gz)
 
 for file in "${FILES[@]}"; do
     if [[ ! -f "build/vendor/$file" ]]; then

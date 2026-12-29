@@ -20,7 +20,7 @@ set dotenv-load
 @fetch-python +versions:
     bash scripts/local/fetch-python.sh {{ versions }}
 
-[doc('download pi, llama.cpp, ble.sh and bundle x86-64 tmux')]
+[doc('download pi, llama.cpp, ble.sh, Codium extensions and bundle x86-64 tmux')]
 [group('fetch')]
 @fetch-vendor:
     bash scripts/local/fetch-vendor.sh
@@ -63,4 +63,5 @@ set dotenv-load
     bash scripts/sapu/install-tmux-bundle.sh '{{ prefix }}/vendor/tmux-bundle.tar.gz'
     bash scripts/sapu/install-blesh.sh '{{ prefix }}/vendor/ble.tar.gz'
     bash scripts/sapu/install-pi.sh '{{ prefix }}/vendor/pi-linux-x64.tar.gz'
+    bash scripts/sapu/install-codium-extensions.sh '{{ prefix }}/vendor/codium-extensions.tar.gz'
     bash scripts/sapu/install-python.sh '{{ prefix }}/python'
