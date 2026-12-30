@@ -19,7 +19,11 @@ CODIUM_EXTENSIONS=(
     ms-python/vscode-python-envs
     charliermarsh/ruff
     astral-sh/ty
+    timonwong/shellcheck
+    ms-vscode/makefile-tools
+    mtxr/sqltools
 )
+
 EXTENSION_FILES=()
 EXTENSION_VERSIONS=()
 
